@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUN/TECH — Sportswear Brand Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0c0c0c;
+    --paper:#f3f0e9;
+    --paper-2:#e9e5db;
+    --grey:#8d8a82;
+    --line:#cfcabf;
+    --accent:#c8492e;
+    font-size:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .mono{font-family:'Space Mono',monospace}
+  a{color:inherit}
+
+  /* ---------- Masthead ---------- */
+  .masthead{
+    border-bottom:1.5px solid var(--ink);
+    padding:22px 26px 16px;
+    position:relative;
+  }
+  .kicker{
+    font-family:'Space Mono',monospace;
+    font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--grey);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  }
+  .wordmark{
+    font-weight:800;letter-spacing:-.03em;line-height:.92;
+    font-size:clamp(42px,9vw,104px);
+    margin:8px 0 4px;text-transform:uppercase;
+  }
+  .wordmark span{color:var(--grey)}
+  .dek{
+    max-width:760px;font-size:clamp(13px,1.6vw,16px);color:#3a3833;
+    font-weight:400;margin-top:6px;
+  }
+  .dek b{font-weight:700}
+
+  /* ---------- Controls ---------- */
+  .controls{
+    position:sticky;top:0;z-index:40;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    padding:12px 26px;
+    display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  }
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{
+    font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.06em;
+    text-transform:uppercase;padding:7px 12px;border:1px solid var(--ink);
+    background:transparent;color:var(--ink);cursor:pointer;border-radius:999px;
+    transition:.15s;white-space:nowrap;
+  }
+  .chip:hover{background:var(--paper-2)}
+  .chip.on{background:var(--ink);color:var(--paper)}
+  .search{
+    margin-left:auto;border:1px solid var(--ink);background:transparent;
+    padding:8px 12px;font-family:'Space Mono',monospace;font-size:12px;
+    border-radius:999px;width:170px;color:var(--ink);
+  }
+  .search::placeholder{color:var(--grey)}
+  .count{font-family:'Space Mono',monospace;font-size:11px;color:var(--grey)}
+  .playbook-btn{
+    font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.06em;
+    text-transform:uppercase;padding:7px 14px;border:1px solid var(--accent);
+    color:var(--accent);background:transparent;cursor:pointer;border-radius:999px;
+  }
+  .playbook-btn:hover{background:var(--accent);color:var(--paper)}
+
+  /* ---------- Grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+    gap:1px;background:var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .card{
+    background:var(--paper);padding:20px 20px 18px;cursor:pointer;
+    position:relative;transition:.18s;min-height:210px;display:flex;flex-direction:column;
+  }
+  .card:hover{background:#fff}
+  .card .bib{
+    font-family:'Space Mono',monospace;font-size:11px;color:var(--grey);
+    letter-spacing:.1em;
+  }
+  .card .flag{position:absolute;top:18px;right:18px;font-size:18px}
+  .card h3{
+    font-size:26px;font-weight:800;letter-spacing:-.02em;margin:10px 0 2px;
+    line-height:1;text-transform:uppercase;
+  }
+  .card .origin{font-family:'Space Mono',monospace;font-size:11px;color:var(--grey);letter-spacing:.04em}
+  .card .desc{font-size:13.5px;color:#3a3833;margin:11px 0 0;flex:1}
+  .swatches{display:flex;gap:0;margin-top:14px;height:8px;border:1px solid var(--line)}
+  .swatches i{flex:1;display:block}
+  .card .meta{
+    display:flex;justify-content:space-between;align-items:center;margin-top:12px;
+    font-family:'Space Mono',monospace;font-size:10.5px;color:var(--grey);
+    text-transform:uppercase;letter-spacing:.05em;
+  }
+  .tier-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  .card .arrow{font-size:11px;color:var(--ink)}
+  .verify-tag{
+    position:absolute;bottom:14px;right:16px;font-family:'Space Mono',monospace;
+    font-size:9px;color:#b08;letter-spacing:.05em;text-transform:uppercase;
+  }
+
+  /* ---------- Detail overlay ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:100;background:rgba(10,10,10,.55);
+    backdrop-filter:blur(4px);display:none;
+  }
+  .overlay.show{display:block}
+  .sheet{
+    position:absolute;top:0;right:0;height:100%;width:min(680px,100%);
+    background:var(--paper);overflow-y:auto;
+    box-shadow:-20px 0 60px rgba(0,0,0,.3);
+    transform:translateX(40px);opacity:0;transition:.28s cubic-bezier(.2,.7,.2,1);
+  }
+  .overlay.show .sheet{transform:translateX(0);opacity:1}
+  .sheet-head{
+    padding:24px 28px 20px;color:#fff;position:relative;
+    background:var(--bAccent,#222);
+  }
+  .sheet-head .bibline{
+    font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;opacity:.8;
+  }
+  .sheet-head h2{
+    font-size:clamp(34px,7vw,56px);font-weight:800;letter-spacing:-.03em;
+    line-height:.9;margin:10px 0 8px;text-transform:uppercase;
+  }
+  .sheet-head .tag{font-size:14px;opacity:.92;max-width:90%}
+  .closex{
+    position:absolute;top:20px;right:22px;border:1px solid rgba(255,255,255,.6);
+    background:transparent;color:#fff;width:34px;height:34px;border-radius:50%;
+    cursor:pointer;font-size:16px;line-height:1;
+  }
+  .closex:hover{background:rgba(255,255,255,.18)}
+
+  /* moodboard */
+  .mood{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;background:var(--ink)}
+  .mood .ph{
+    position:relative;overflow:hidden;background:var(--paper-2);
+    aspect-ratio:1/1;
+  }
+  .mood .ph.big{grid-column:span 3;grid-row:span 2;aspect-ratio:auto}
+  .mood .ph.wide{grid-column:span 3}
+  .mood img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph.failed{display:flex;align-items:center;justify-content:center;background:var(--fb,#222)}
+  .ph.failed::after{content:attr(data-n);font-family:'Plus Jakarta Sans';font-weight:800;color:#fff;font-size:clamp(16px,3vw,30px);letter-spacing:-.02em;text-transform:uppercase;text-align:center;padding:8px}
+  /* CSS moodboard tiles (no photo) */
+  .tile{
+    width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+    flex-direction:column;text-align:center;padding:8px;
+    font-family:'Space Mono',monospace;color:rgba(255,255,255,.92);
+    font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  }
+  .tile.word{font-family:'Plus Jakarta Sans';font-weight:800;font-size:clamp(20px,4vw,40px);letter-spacing:-.02em;line-height:.9}
+  .moodnote{
+    font-family:'Space Mono',monospace;font-size:10px;color:var(--grey);
+    padding:8px 28px;letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid var(--line);
+  }
+
+  .sheet-body{padding:6px 28px 40px}
+  .specs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:18px;border:1px solid var(--ink)}
+  .spec{padding:13px 15px;border-bottom:1px solid var(--line)}
+  .spec:nth-child(odd){border-right:1px solid var(--line)}
+  .spec .lab{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+  .spec .val{font-size:15px;font-weight:600;margin-top:3px;letter-spacing:-.01em}
+  .spec.full{grid-column:1/-1;border-right:none}
+  .block{margin-top:20px}
+  .block h4{
+    font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--grey);margin-bottom:7px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .block h4::before{content:"";width:18px;height:1.5px;background:var(--bAccent,#222)}
+  .block p{font-size:14.5px;color:#26241f;line-height:1.5}
+  .quality{background:#fff;border:1px solid var(--line);padding:14px 16px;border-left:3px solid var(--bAccent,#222)}
+  .links{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+  .links a{
+    flex:1;min-width:150px;text-align:center;text-decoration:none;
+    padding:14px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.08em;
+    text-transform:uppercase;border:1.5px solid var(--ink);transition:.15s;
+  }
+  .links a.ig{background:var(--ink);color:var(--paper)}
+  .links a.ig:hover{background:var(--bAccent,#222);border-color:var(--bAccent,#222)}
+  .links a.site:hover{background:var(--paper-2)}
+  .tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .tagrow span{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--grey);border:1px solid var(--line);padding:4px 8px;border-radius:999px}
+
+  /* playbook panel */
+  .pb-sheet{max-width:760px}
+  .pb-body{padding:8px 30px 50px}
+  .pb-body h3{font-size:22px;font-weight:800;margin:26px 0 4px;letter-spacing:-.01em}
+  .pb-body .num{font-family:'Space Mono',monospace;color:var(--accent);font-size:13px}
+  .pb-body p{font-size:14.5px;color:#26241f;margin-top:6px;line-height:1.55}
+  .pb-body ul{margin:8px 0 0 0;padding-left:18px}
+  .pb-body li{font-size:14px;margin-bottom:5px;color:#26241f}
+
+  footer{padding:26px;border-top:1px solid var(--ink);font-family:'Space Mono',monospace;font-size:11px;color:var(--grey);letter-spacing:.05em;line-height:1.7}
+
+  @media(max-width:600px){
+    .specs{grid-template-columns:1fr}
+    .spec:nth-child(odd){border-right:none}
+    .search{width:130px}
+    .mood .ph.big{grid-column:span 6}
+    .mood .ph.wide{grid-column:span 6}
+    .mood{grid-template-columns:repeat(2,1fr)}
+    .mood .ph{grid-column:span 1!important}
+  }
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="kicker">
+    <span>Field Guide № 01 — Elevated Run / Technical Sportswear</span>
+    <span>Compiled for TS Retail · Quality-led positioning study</span>
+  </div>
+  <h1 class="wordmark">Run<span>/</span>Tech<br>Brand Index</h1>
+  <p class="dek">Twenty-four independent sportswear labels that compete on <b>story, community and material quality</b> — not specs. Tap any card for its spec sheet, moodboard and live feed. The through-line, and the playbook for building your own: <b>IP over product, craft as proof.</b></p>
+</header>
+
+<nav class="controls">
+  <div class="seg" id="regionSeg">
+    <button class="chip on" data-region="all">All · <span id="allCount"></span></button>
+    <button class="chip" data-region="UK">UK</button>
+    <button class="chip" data-region="USA">USA</button>
+    <button class="chip" data-region="Europe">Europe</button>
+    <button class="chip" data-region="Korea">Korea</button>
+    <button class="chip" data-region="APAC">Asia-Pacific</button>
+  </div>
+  <input class="search" id="search" placeholder="search…" aria-label="Search brands">
+  <button class="playbook-btn" id="openPlaybook">★ The Playbook</button>
+</nav>
+
+<main class="grid" id="grid"></main>
+
+<footer>
+  RUN/TECH BRAND INDEX · Built as a positioning reference. Follower counts &amp; prices are latest-available and move constantly — tap through to verify live.<br>
+  Brands flagged <b style="color:#b08">VERIFY</b> have thin public footprints; confirm handle &amp; details before citing. 14 of 24 cards now carry real imagery pulled from each brand's own store; the rest (custom/JS-only storefronts or run-crew labels with no shop) keep identity tiles + a live-feed link — say the word and I'll image those too.
+</footer>
+
+<!-- Detail overlay -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<!-- Playbook overlay -->
+<div class="overlay" id="pbOverlay" role="dialog" aria-modal="true">
+  <div class="sheet pb-sheet" id="pbSheet">
+    <div class="sheet-head" style="--bAccent:#c8492e">
+      <div class="bibline">Synthesis · What to steal</div>
+      <h2>The<br>Playbook</h2>
+      <p class="tag">How this whole field wins — distilled into moves you can run for a quality-led sportswear brand.</p>
+      <button class="closex" data-close>✕</button>
+    </div>
+    <div class="pb-body">
+      <p class="num">01</p><h3>Sell the ritual, not the garment</h3>
+      <p>Satisfy, District Vision and Mental Athletic barely show product specs. They sell a <b>state</b> — "the High," "mindful running," "aesthletic living." Product is the souvenir of belonging. Decide the feeling you own before you design a single piece.</p>
+
+      <p class="num">02</p><h3>Community is the cheapest, stickiest acquisition</h3>
+      <p>Bandit launched with zero paid ads and a $850 member lifetime value. 88 Seoul and Illicit Bloc gate drops behind run-club membership. The crew <i>is</i> the marketing. Build the room before you fill the rack.</p>
+
+      <p class="num">03</p><h3>Let quality be the loud part</h3>
+      <p>This is your edge. The winners name their materials like a flex: Satisfy uses luxury-house mills &amp; Schoeller; Bandit, Italian mesh; Cole Buxton, heavyweight British-milled cotton; Illicit Bloc weaves jersey on vintage English machinery. <b>Make the spec the story</b> — fabric origin, weight in gsm, where it's sewn.</p>
+
+      <p class="num">04</p><h3>One hero product, drilled</h3>
+      <p>Bandit started on socks. District Vision on one sunglass. UVU on the Half Tight. Pick a single signature piece, make it undeniable, let everything else orbit it.</p>
+
+      <p class="num">05</p><h3>Scarcity &amp; the drop</h3>
+      <p>UVU sells in 48-hour pop-ups. Illicit Bloc and Satisfy run limited drops + an always-on core. Scarcity spikes demand and kills dead inventory — powerful for a young brand managing cash.</p>
+
+      <p class="num">06</p><h3>The feed is the brand</h3>
+      <p>Monochromatic, lifestyle-over-product, no inspirational quotes — Satisfy's playbook. Your grid should read like a magazine, not a catalogue. This is exactly your editorial-minimal lane.</p>
+
+      <p class="num">07</p><h3>Geography as a credibility transfer</h3>
+      <p>"Designed in Paris," "Born in Brooklyn," "Made in Melbourne," "Engineered in Korea." Place lends qualities (style, grit, precision). <b>Own "Made in Bali / Jakarta" as a quality signal</b> rather than hiding it — that's white space.</p>
+
+      <p class="num">08</p><h3>Retail as clubhouse, not shop</h3>
+      <p>Bandit's store sits on a running route and hosts the weekly run. Cole Buxton sews garments in the shop window. 88HQ is part showroom, part social hub. The store earns attention by being useful to the ritual.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const BRANDS = [
+ {
+  id:"satisfy", bib:"001", name:"Satisfy", flag:"🇫🇷", region:"Europe",
+  origin:"Paris, France · est. 2015", founders:"Brice Partouche",
+  tier:"Luxury", tierColor:"#7a2b2b",
+  desc:"The luxe-grunge originator. Running reimagined as a skate/music subculture, with luxury-house fabrics.",
+  hero:"Techsilk™ & PeaceShell™ running shorts; running caps",
+  price:"Socks €50 · Caps €85 · Shorts €100–190 · Outerwear €300+",
+  ig:"@satisfyrunning", igF:"≈503K", store:"Stockists worldwide; Paris HQ + pop-ups",
+  quality:"Sources from the same mills as luxury fashion houses; works with Schoeller. Ethically produced in Japan & Portugal. Proprietary fabrics (Techsilk, MothTech, PeaceShell).",
+  why:"Proof that 'running brand' can behave like a fashion house. The monochrome, lifestyle-first feed is the template for your editorial lane.",
+  tags:["Luxe-grunge","Subculture","Proprietary fabric","Drop model"],
+  accent:"#6b6f5e",
+  site:"https://satisfyrunning.com", insta:"https://instagram.com/satisfyrunning",
+  imgs:[
+   "https://cdn.shopify.com/s/files/1/0075/4617/5546/files/31014-80101_peaceshell-cordura-trail-cap_mist_front.jpg?v=1780040609&width=700",
+   "https://cdn.shopify.com/s/files/1/0075/4617/5546/files/34001-90F02_sofcell-bandana_walter-rocky-road_front2.jpg?v=1776346047&width=700",
+   "https://cdn.shopify.com/s/files/1/0075/4617/5546/files/31016-BK-RCM_peaceshell-running-cap_black_front_25a45312-29b1-4334-8822-04ecff697afb.jpg?v=1753437177&width=700",
+   "https://cdn.shopify.com/s/files/1/0075/4617/5546/files/32002-BKBlack_3.jpg?v=1738235703&width=700",
+   "https://cdn.shopify.com/s/files/1/0075/4617/5546/files/32002-OWOff-White_3.jpg?v=1738320038&width=700"
+  ]
+ },
+ {
+  id:"bandit", bib:"002", name:"Bandit", flag:"🇺🇸", region:"USA",
+  origin:"Brooklyn, NYC · est. 2020", founders:"Nick West, Ardith Singh & team",
+  tier:"Premium", tierColor:"#9c2b22",
+  desc:"NYC's community-built cult brand. The fashion team avoids runners on its moodboards — and it shows.",
+  hero:"Running tights & singlets; started on socks",
+  price:"Socks ≈$36 · Tees/singlets $60–90 · Tights ≈$120",
+  ig:"@banditrunning", igF:"13K (’23) → much higher now — verify", store:"Greenpoint, Brooklyn + Silver Lake, LA (w/ Renegade)",
+  quality:"High-quality Italian mesh; proprietary fabric innovations; smart pocketing for phone/gels. Membership LTV ≈$850.",
+  why:"The community-as-marketing masterclass: launched with no paid ads. Your Commons/TSClub muscle maps directly onto this.",
+  tags:["Community-first","Membership","Italian mesh","NYC"],
+  accent:"#e23b2e",
+  site:"https://banditrunning.com", insta:"https://instagram.com/banditrunning",
+  imgs:["https://banditrunning.com/cdn/shop/collections/Shop-Men_1.png?v=1731429403&width=1200"]
+ },
+ {
+  id:"247", bib:"003", name:"247", flag:"🇬🇧", region:"UK",
+  origin:"Manchester, UK · line est. 2020 (Represent, 2011)", founders:"George & Michael Heaton",
+  tier:"Premium", tierColor:"#444",
+  desc:"Represent's performance arm. British streetwear DNA pushed into Hyrox/run/gym crossover.",
+  hero:"The 247 Pant; oversized tees & shorts",
+  price:"Tees £40–60 · Shorts £50–70 · Pants £90+",
+  ig:"@247represent", igF:"Represent ≈1M+; 247 sub-account — verify", store:"London · Manchester · LA · Bondi · Owners Club Café",
+  quality:"Specialised technical fabrics and fits engineered into the Represent DNA; positioned as 'engineered not designed'. Production in Portugal.",
+  why:"Shows how an established fashion house spins up a credible performance line — a model if Morningsol ever extends an existing house into sport.",
+  tags:["Streetwear→sport","Hyrox","Retail-heavy","Sub-brand play"],
+  accent:"#8a8a8a",
+  site:"https://representclo.com", insta:"https://instagram.com/247represent",
+  imgs:["https://cdn.shopify.com/s/files/1/0587/5816/8785/files/Represent1checkout_1_db08ea91-0ef3-4c8d-9da8-7aece30c19f5.png?v=1629391529&width=1200"]
+ },
+ {
+  id:"uvu", bib:"004", name:"UVU", flag:"🇬🇧", region:"UK",
+  origin:"London, UK · est. 2017", founders:"Adi Gillespie",
+  tier:"Premium", tierColor:"#2e4256",
+  desc:"London's cult run-club brand. 'Graceful pursuit of a superior self.' More brand+community than substance, by design.",
+  hero:"The Half Tight (short tights); singlets",
+  price:"Most items €80–100",
+  ig:"@uvu", igF:"≈240K", store:"No permanent store — 48hr online pop-up drops",
+  quality:"Minimalist, function-first; high-function materials, no superfluous features. Half Tight iterated with silicone hems & phone pockets.",
+  why:"The drop-only, no-store model with a huge feed. Pure scarcity + community. Note how H&M now copies their marketing — influence as the moat.",
+  tags:["Drop-only","Run-club","Minimal","Big feed"],
+  accent:"#20303f",
+  site:"https://uvuclub.com", insta:"https://instagram.com/uvu",
+  imgs:["https://uvuclub.com/cdn/shop/collections/all-products_24f4df52-5481-4971-9de1-b7a523086528_1200x1200.jpg?v=1776623567&width=800"]
+ },
+ {
+  id:"districtvision", bib:"005", name:"District Vision", flag:"🇺🇸", region:"USA",
+  origin:"Los Angeles, US (via London/NY) · est. 2016", founders:"Tom Daly & Max Vallot",
+  tier:"Luxury", tierColor:"#5d6b56",
+  desc:"Mindful running. Started as meditation workshops for runners, evolved into Japanese-made performance eyewear & tools.",
+  hero:"Keiichi & Koharu running sunglasses",
+  price:"Socks ≈$30 · Sunglasses ≈$200–400",
+  ig:"@districtvision", igF:"≈174K", store:"939 S Santa Fe Ave, LA; Dover Street Market, Barneys",
+  quality:"Eyewear engineered & handmade in Japan to reduce eye-strain under exertion. Founders ex-Saint Laurent & Acne — fashion-grade execution.",
+  why:"A brand built on a philosophy (mindfulness) and one hero accessory, then extended. Wellness + sport is adjacent to your Morningsol/resort tier.",
+  tags:["Mindfulness","Eyewear hero","Made in Japan","Wellness"],
+  accent:"#8fa08c",
+  site:"https://districtvision.com", insta:"https://instagram.com/districtvision",
+  imgs:[
+   "https://districtvision.com/cdn/shop/files/Junya_Pulsar_003.jpg?v=1772754126&width=700",
+   "https://districtvision.com/cdn/shop/files/2022.03.15_DistrictVision_Eyewear_Kuharu_001_RESIZE.jpg?v=1750813030&width=700",
+   "https://districtvision.com/cdn/shop/files/Takeyoshi_Coldwater_003.jpg?v=1772756169&width=700",
+   "https://districtvision.com/cdn/shop/files/DV0127-A_SHALE_014.jpg?v=1772071918&width=700",
+   "https://districtvision.com/cdn/shop/files/DVLA001-B_RUNNERS_DEEP_BROWN_001.jpg?v=1773272229&width=700",
+   "https://districtvision.com/cdn/shop/files/DV0100-A_BLACK_053_2.jpg?v=1770765749&width=700"
+  ]
+ },
+ {
+  id:"mentalathletic", bib:"006", name:"Mental Athletic", flag:"🇪🇺", region:"Europe",
+  origin:"Europe (editorial project) · verify HQ", founders:"—",
+  tier:"Premium", tierColor:"#222", verify:true,
+  desc:"A biannual running magazine first, brand second. 'Contemporary review for aesthletic living.' Pure IP-as-product.",
+  hero:"The biannual magazine; Overlogo tees & utility shorts",
+  price:"Magazine ≈€25 · Tees/shorts €50–80",
+  ig:"@mental.athletic", igF:"≈63K", store:"Stockists incl. running boutiques worldwide",
+  quality:"Editorial-grade print (256pp, glossy, limited 500-copy editions); raw-cut, deconstructed cotton merch in ultra-light French Terry.",
+  why:"The clearest example of IP-first: the publication IS the brand, apparel is merch. This is the 'narrative-first' model you already run at TS Media.",
+  tags:["Magazine-as-brand","Editorial","IP-first","Limited print"],
+  accent:"#1b1b1b",
+  site:"https://shop.mentalathletic.com", insta:"https://instagram.com/mental.athletic",
+  imgs:[
+   "https://shop.mentalathletic.com/cdn/shop/files/Senza_titolo-26_72357933-3107-4850-a45b-fec93357c546.png?v=1780566640&width=1080",
+   "https://shop.mentalathletic.com/cdn/shop/files/Senza_titolo-29_706ba0a2-5edd-4f02-a566-f099ff9cb12f.png?v=1780566685&width=1080",
+   "https://shop.mentalathletic.com/cdn/shop/files/Senza_titolo-212_58d85c0c-89ea-4069-a949-0acc8ca51869.png?v=1780565539&width=1080"
+  ]
+ },
+ {
+  id:"colebuxton", bib:"007", name:"Cole Buxton", flag:"🇬🇧", region:"UK",
+  origin:"London, UK · concept est. 2014", founders:"Cole Buxton & Jonny Wilson",
+  tier:"Luxury", tierColor:"#3a3a3a",
+  desc:"'Athletic essentialism.' Vintage gym references (Arnold, Rocky) rebuilt as luxury British sportswear.",
+  hero:"Heavyweight tees, hoodies & knitwear; the Wilson sneaker",
+  price:"Tees ≈£90–130 · Hoodies ≈£200 · Sneakers £295–310",
+  ig:"@cole_buxton", igF:"≈248K", store:"Flagship: 52 Marshall Street, Soho, London",
+  quality:"Heavyweight cotton, considered fits, simple branding. Flagship sews stock in the shop window — craft made visible. Stocked at Harrods/Selfridges.",
+  why:"Grew from an Instagram DTC into a cult house on quality + restraint alone. The 'master simplicity' ethos is your editorial-minimal thesis in menswear form.",
+  tags:["Athletic essentialism","Heavyweight cotton","IG→cult","Craft-visible retail"],
+  accent:"#8f8f8f",
+  site:"https://colebuxton.com", insta:"https://instagram.com/cole_buxton",
+  imgs:[
+   "https://www.colebuxton.com/cdn/shop/collections/CB_29050073-min_1.jpg?v=1760708817&width=800",
+   "https://www.colebuxton.com/cdn/shop/files/Cole_Buxton_London_Store_fed2f973-8edc-4075-91fb-25065f9595a1.jpg?v=1740482447&width=800"
+  ]
+ },
+ {
+  id:"erniold", bib:"008", name:"Erniold", flag:"🇦🇺", region:"APAC",
+  origin:"Melbourne, Australia · est. 2019/20", founders:"Xavier Meade & Simon Hanns",
+  tier:"Premium", tierColor:"#6f745f",
+  desc:"Clean, timeless Australian run apparel. Named after a road loop. Signature care-label on the outside back.",
+  hero:"Signature care-label tees, singlets & longsleeves",
+  price:"Run Tee ≈€85; upper-mid to premium",
+  ig:"@ernioldrunning", igF:"≈11K", store:"Online + Melbourne; stockists (Up There etc.)",
+  quality:"Designed & made in Melbourne with local manufacturers; technical fabrics, no heavy branding, fit 'slightly better than expected'. Inspired by Jil Sander.",
+  why:"A small, design-led, community-anchored brand done right at modest scale — closest blueprint for a tight, quality-first launch.",
+  tags:["Made local","No-logo","Community","Design-led"],
+  accent:"#8a8f7a",
+  site:"https://erniold.com", insta:"https://instagram.com/ernioldrunning",
+  imgs:[
+   "https://erniold.com/cdn/shop/files/02.04.26_Erniold_W2621757.jpg?v=1780449803&width=900",
+   "https://erniold.com/cdn/shop/files/erniold-lifestyle-bw-03_3a1738a1-71d0-4b91-bdb5-d6c03d683d54.jpg?v=1620038309&width=900",
+   "https://erniold.com/cdn/shop/files/MRHT-01.jpg?v=1777546367&width=900",
+   "https://erniold.com/cdn/shop/files/01MRHT.jpg?v=1777419163&width=900"
+  ]
+ },
+ {
+  id:"minted", bib:"009", name:"Minted NY", flag:"🇺🇸", region:"USA",
+  origin:"New York City, US", founders:"Influencer-founded (founder-led)",
+  tier:"Premium", tierColor:"#7a7a82",
+  desc:"Evolved from silver jewellery into menswear + running. Builds in public — learns fashion on camera.",
+  hero:"Running shorts, racing tops & accessories; Saucony Endorphin Speed 4 collab",
+  price:"Mid–premium (varies by drop)",
+  ig:"@mintednewyork", igF:"verify live", store:"Online / DTC + pop-ups",
+  quality:"Founder-led, experimental; transparent behind-the-scenes product development. Footwear collab credibility via Saucony.",
+  why:"The 'build in public' transparency play — authenticity as differentiation. A scrappy template for launching while still figuring it out.",
+  tags:["Build-in-public","Founder-led","Jewellery→apparel","Transparent"],
+  accent:"#c9c9ce",
+  site:"https://mintednewyork.com", insta:"https://instagram.com/mintednewyork", imgs:[]
+ },
+ {
+  id:"optimistic", bib:"010", name:"Optimistic Runners", flag:"🇩🇪", region:"Europe",
+  origin:"Berlin, Germany", founders:"—",
+  tier:"Premium", tierColor:"#c2562f",
+  desc:"Berlin's modern, technical, minimal run label — with its own LUNGS magazine and a Saturday run club on Torstraße. Clean lines, performance focus.",
+  hero:"Technical run tops & shorts",
+  price:"Premium (verify per item)",
+  ig:"@optimisticrunners", igF:"verify live", store:"Online + Berlin run community",
+  quality:"Modern technical apparel with a restrained, minimal aesthetic — Berlin design sensibility.",
+  why:"Proof the minimal-technical lane has room city by city. Berlin's run scene built this; your Jakarta scene can anchor an equivalent.",
+  tags:["Berlin","Minimal","Technical","City-anchored"],
+  accent:"#ff5a36",
+  site:"https://optimisticrunners.com", insta:"https://instagram.com/optimisticrunners", imgs:[]
+ },
+ {
+  id:"uppervoid", bib:"011", name:"Uppervoid", flag:"🇨🇳", region:"APAC",
+  origin:"Shanghai, China + Vancouver · est. 2020", founders:"Vis Bi",
+  tier:"Luxury", tierColor:"#46594c",
+  desc:"'Fine alpine apparel.' Technical mountain gear with design-led, non-'alpine-armour' aesthetics. In Nature We Trust.",
+  hero:"Awe S shell jacket; technical outerwear",
+  price:"Jackets ≈$300–600+",
+  ig:"@uppervoid_", igF:"≈15K", store:"Méribel (FR) · Aspen (US) · Vancouver (planned)",
+  quality:"Custom fabrics, body-mapped construction, circular/recycling model; quiet, capable shells. ISPO-exhibited; backed by One Capital & K2VC.",
+  why:"Premium technical with a contemporary face — proof you can charge luxury for outdoor if the design feels new. Relevant to a resort/outdoor Morningsol tier.",
+  tags:["Alpine","Design-led tech","Custom fabric","Circular"],
+  accent:"#4a5d4e",
+  site:"https://uppervoid.com", insta:"https://instagram.com/uppervoid_",
+  imgs:["https://www.uppervoid.com/cdn/shop/files/herobanner2.png?v=1744966534&width=1200"]
+ },
+ {
+  id:"illicitbloc", bib:"012", name:"Illicit Bloc", flag:"🇬🇧", region:"UK",
+  origin:"England, UK", founders:"Josh & Arran Stewart",
+  tier:"Premium", tierColor:"#355e3b",
+  desc:"Garments inspired by British sporting nostalgia, handmade in England. Gated by the Illicit Running Club.",
+  hero:"Iron Brand & Greyhound tees; appliqué/chainstitch pieces",
+  price:"Tees ≈£60–90 · Sweats higher (600gsm)",
+  ig:"@illicit_bloc", igF:"verify live", store:"Online drops; members get early access",
+  quality:"Custom 300gsm British-milled jersey on vintage English machinery; trademarked in-house fabrics — Titanweave™, Ironweave™, Cloudweave™, Teddyknit™, Featherknit™. Appliqué + chainstitch embroidery. ≈£330K sales.",
+  why:"Founders had zero pattern-cutting training and still won on craft + nostalgia + membership. Heritage manufacturing as the entire story.",
+  tags:["Made in England","Heritage","Run-club gated","Craft"],
+  accent:"#7b2d26",
+  site:"https://illicitbloc.com", insta:"https://instagram.com/illicit_bloc",
+  imgs:["https://www.illicitbloc.com/cdn/shop/files/SOCIAL_SHARING_WEBSITE_6f8fad65-d429-4584-af64-8671d31932ea.jpg?v=1744361611&width=1200"]
+ },
+ {
+  id:"ante", bib:"013", name:"Ante Berlin", flag:"🇩🇪", region:"Europe",
+  origin:"Berlin, Germany", founders:"—",
+  tier:"Premium", tierColor:"#2e2e2e",
+  desc:"Fashion-forward Berlin label with a performance focus. Sits between the catwalk and the track.",
+  hero:"Performance-fashion run pieces",
+  price:"Premium (verify per item)",
+  ig:"@anteberlin", igF:"verify live", store:"Online + Berlin",
+  quality:"Fashion-grade construction applied to performance silhouettes — the 'designer running' edge.",
+  why:"Another data point that 'fashion-forward + performance' is a crowded-but-proven lane in Europe; differentiation now comes from material story.",
+  tags:["Fashion-forward","Berlin","Performance","Designer-run"],
+  accent:"#3d3d3d",
+  site:"https://anteberlin.com", insta:"https://instagram.com/anteberlin",
+  imgs:[
+   "https://anteberlin.com/cdn/shop/files/Unbenannte_Sitzung0636_v2_2048x2048.jpg?v=1781512129&width=900",
+   "https://anteberlin.com/cdn/shop/files/Unbenannte_Sitzung0340_v2_2048x2048.jpg?v=1781512157&width=900"
+  ]
+ },
+ {
+  id:"sainte", bib:"014", name:"Sainte", flag:"🇫🇷", region:"Europe",
+  origin:"South of France", founders:"—",
+  tier:"Premium", tierColor:"#b21f2d",
+  desc:"Independent activewear from the South of France, shaped by 'Adrenaline Culture.' Movement, discipline, everyday performance.",
+  hero:"Premium running & training apparel",
+  price:"Premium (verify per item)",
+  ig:"@sainteapparel", igF:"≈14K — verify match", store:"Online, worldwide shipping",
+  quality:"Premium running/training apparel positioned around discipline and daily performance; minimal French sensibility.",
+  why:"'Adrenaline Culture' is a sharp one-line worldview. Note how a clear emotional territory does heavy lifting for a small brand.",
+  tags:["South of France","Adrenaline","Training","Minimal"],
+  accent:"#c8102e",
+  site:"https://sainte.club", insta:"https://instagram.com/sainteapparel",
+  imgs:["https://sainte.club/cdn/shop/files/Screenshot_2025-11-19_at_5.21.14_pm_d55d95f9-232a-445e-838a-cfe9db772702.png?v=1764776887&width=1200"]
+ },
+ {
+  id:"ridar", bib:"015", name:"Ridar", flag:"🇰🇷", region:"Korea",
+  origin:"South Korea", founders:"—",
+  tier:"Mid", tierColor:"#777",
+  desc:"Korean performance eyewear with interesting, retro-inspired designs — reminiscent of 2000s Oakleys.",
+  hero:"Retro-styled sport sunglasses",
+  price:"Mid (sunglasses; verify)",
+  ig:"@ridarsport — verify", igF:"verify live", store:"Korea + online (en.ridarsport.com)",
+  quality:"Sport-optic eyewear with a strong retro design POV — Y2K revival timed well to current taste.",
+  why:"The Korean answer to District Vision's eyewear lane, but priced for reach. Shows accessory-led entry into the run space.",
+  tags:["Eyewear","Y2K retro","Korea","Accessory-led"],
+  accent:"#b06a2e",
+  site:"https://en.ridarsport.com", insta:"https://instagram.com/", imgs:[]
+ },
+ {
+  id:"88seoul", bib:"016", name:"88 Seoul", flag:"🇰🇷", region:"Korea",
+  origin:"Itaewon, Seoul · est. 2015", founders:"—",
+  tier:"Mid", tierColor:"#3a3aff",
+  desc:"'The Origin of Seoul Street Running Culture.' A run crew with an apparel line — '88 awesome wears.'",
+  hero:"Crew apparel ('88 awesome wears')",
+  price:"Mid (crew apparel; verify)",
+  ig:"@eightyeightseoul", igF:"≈16K", store:"88HQ, Itaewon-ro — clubhouse / showroom",
+  quality:"Apparel as crew identity; night-run culture under Seoul's city lights; collaborations with sportswear brands.",
+  why:"Crew-first, apparel-second — and a physical HQ that's a social hub, not a shop. The exact 'clubhouse retail' model for The Commons crowd.",
+  tags:["Run crew","Street culture","Clubhouse HQ","Night runs"],
+  accent:"#2e2eff",
+  site:"https://instagram.com/eightyeightseoul", insta:"https://instagram.com/eightyeightseoul", imgs:[]
+ },
+ {
+  id:"undercontrol", bib:"017", name:"Under Control", flag:"🇰🇷", region:"Korea",
+  origin:"Seoul, South Korea", founders:"—",
+  tier:"Mid", tierColor:"#555",
+  desc:"Seoul headwear/apparel label (언더컨트롤) in the run-culture orbit. Caps-led.",
+  hero:"Caps & headwear",
+  price:"Mid (headwear; verify)",
+  ig:"@undercontrolcap", igF:"≈2.3K", store:"Seoul + online",
+  quality:"Focused headwear specialist — narrow range, strong identity within Seoul's run scene.",
+  why:"Accessory specialist (like early Bandit on socks, Ciele on hats). A single-category wedge is a viable, low-risk entry.",
+  tags:["Headwear","Seoul","Single-category","Accessory wedge"],
+  accent:"#444",
+  site:"https://instagram.com/undercontrolcap", insta:"https://instagram.com/undercontrolcap", imgs:[]
+ },
+ {
+  id:"sys", bib:"018", name:"Stretch Your Story", flag:"🇰🇷", region:"Korea",
+  origin:"Engineered in Korea", founders:"—",
+  tier:"Premium", tierColor:"#d24b86",
+  desc:"K-fitness performancewear built around a 'Pulse State' philosophy. Second-skin proprietary fabrics. (You wrote 'Stretchy Our Story' — this is SYS.)",
+  hero:"ButterMelt™ Vital collection; second-skin performancewear",
+  price:"Premium athleisure (verify per item)",
+  ig:"@stretchyourstory", igF:"verify live", store:"Korea + recent US/NY launch",
+  quality:"Proprietary fabrics (ButterMelt) that sculpt to the body; tested, cutting-edge textiles; holistic 'mind-body-self' design philosophy.",
+  why:"Riding the K-wave into the West with a proprietary-fabric + philosophy combo. Watch how 'K-fitness' is being positioned as the next K-beauty.",
+  tags:["K-fitness","Proprietary fabric","Pulse State","Wave play"],
+  accent:"#e63e8c",
+  site:"https://stretchyourstory.com", insta:"https://instagram.com/stretchyourstory",
+  imgs:["https://www.stretchyourstory.com/cdn/shop/files/title.jpg?v=1760060387&width=1200"]
+ },
+ {
+  id:"unna", bib:"019", name:"Unna", flag:"🇸🇪", region:"Europe",
+  origin:"Stockholm, Sweden · est. 2022", founders:"John-Ruben Holtback (L'HOMME ROUGE)",
+  tier:"Premium", tierColor:"#6f7a6a",
+  desc:"'Treat yourself' (Swedish). Well-being over performance — born from the founder's health scare. Calm Scandinavian minimalism.",
+  hero:"Considered run essentials (tops, shorts)",
+  price:"Premium (made in Europe; verify per item)",
+  ig:"@unna.world", igF:"verify live", store:"Online; designed in Sweden, made in Europe",
+  quality:"Designed in Sweden, made in Europe from recycled & organic materials; founder pedigree from menswear label L'HOMME ROUGE.",
+  why:"Reframes running as self-care, not performance — a softer, healthier emotional territory. Aligns with a wellness/resort positioning.",
+  tags:["Scandi-minimal","Well-being","Recycled/organic","Founder pedigree"],
+  accent:"#7e8c7a",
+  site:"https://unna.com", insta:"https://instagram.com/unna.world",
+  imgs:["https://www.unna.com/cdn/shop/files/hemsida_bild_1200x1200.png?v=1757508930&width=1200"]
+ },
+ {
+  id:"alexzono", bib:"020", name:"Alex Zono", flag:"🇺🇸", region:"USA",
+  origin:"USA · one-person operation", founders:"Alex Zono",
+  tier:"Mid", tierColor:"#c79a2e",
+  desc:"Just a guy making cool apparel. Iconic for the 'I Dig Running' trucker hat. Maximum personality, minimum overhead.",
+  hero:"'I Dig Running' trucker hat; graphic pieces",
+  price:"Accessible–mid",
+  ig:"@alexzono — verify", igF:"verify live", store:"Online / DTC",
+  quality:"Hand-curated one-off energy; personality and wit over production scale.",
+  why:"A reminder that a single strong graphic + voice can be a brand. Low-risk, high-charm — good for a capsule or collab idea.",
+  tags:["One-man","Graphic-led","Wit","Capsule"],
+  accent:"#e8b23a",
+  site:"https://alexzono.com", insta:"https://instagram.com/", imgs:[]
+ },
+ {
+  id:"circus", bib:"021", name:"Circus Running", flag:"🇬🇧", region:"UK",
+  origin:"United Kingdom", founders:"—",
+  tier:"Premium", tierColor:"#c41f17",
+  desc:"'Athletics Unbound.' Independent British brand blending quiet luxury and pop culture — bold but simple, praised for tee quality & fit.",
+  hero:"Graphic run tees",
+  price:"Premium-ish (verify per item)",
+  ig:"@circusrunning — verify", igF:"verify live", store:"Online (circusrunning.co)",
+  quality:"Independent British make; reviewers single out fabric quality, fit and finish on the tees.",
+  why:"Bold-but-simple graphic identity + quality basics = a repeatable formula. Clean reference for a graphic capsule line.",
+  tags:["British","Bold-simple","Quality tees","Independent"],
+  accent:"#e2231a",
+  site:"https://circusrunning.co", insta:"https://instagram.com/", imgs:[]
+ },
+ {
+  id:"potentials", bib:"022", name:"Potentials", flag:"🏳️", region:"Europe",
+  origin:"— · limited public data", founders:"—",
+  tier:"—", tierColor:"#999", verify:true,
+  desc:"You listed 'patencials' — likely Potentials. Thin public footprint; confirm the exact name, handle and origin before citing.",
+  hero:"verify",
+  price:"verify",
+  ig:"verify handle", igF:"verify", store:"verify",
+  quality:"Not enough public information to confirm material/quality claims.",
+  why:"Flagged for you to verify — send the IG handle and I'll pull the full sheet + live moodboard.",
+  tags:["Verify","Limited data"],
+  accent:"#8d8a82",
+  site:"", insta:"", imgs:[]
+ },
+ {
+  id:"lainlame", bib:"023", name:"Lainlame", flag:"🏳️", region:"APAC",
+  origin:"— · limited public data", founders:"—",
+  tier:"—", tierColor:"#999", verify:true,
+  desc:"Thin public footprint under this spelling. Confirm exact name/handle (possibly KR/JP) and I'll complete the sheet.",
+  hero:"verify",
+  price:"verify",
+  ig:"verify handle", igF:"verify", store:"verify",
+  quality:"Not enough public information to confirm.",
+  why:"Flagged for you to verify — drop me the handle and I'll fill it in with a live moodboard.",
+  tags:["Verify","Limited data"],
+  accent:"#8d8a82",
+  site:"", insta:"", imgs:[]
+ },
+ {
+  id:"aero", bib:"024", name:"Aero Outdoor", flag:"🏳️", region:"APAC",
+  origin:"— · limited public data", founders:"—",
+  tier:"—", tierColor:"#999", verify:true,
+  desc:"You listed 'Aerooutdoor' — likely an emerging outdoor/run label. Couldn't confirm a definitive match; send the handle to verify.",
+  hero:"verify",
+  price:"verify",
+  ig:"verify handle", igF:"verify", store:"verify",
+  quality:"Not enough public information to confirm.",
+  why:"Flagged for you to verify — I'll complete it once we lock the exact brand.",
+  tags:["Verify","Limited data","Outdoor"],
+  accent:"#8d8a82",
+  site:"", insta:"", imgs:[]
+ }
+];
+
+const tierColors={Luxury:"#7a2b2b",Premium:"#2e6b4f",Mid:"#b07a2e","—":"#999"};
+
+const grid=document.getElementById('grid');
+const overlay=document.getElementById('overlay');
+const sheet=document.getElementById('sheet');
+let activeRegion="all", q="";
+
+function paletteFor(b){
+  // build a small evocative swatch set from accent + tier + ink/paper
+  const a=b.accent;
+  return [b.tierColor, a, shade(a,28), "#0c0c0c", "#f3f0e9"];
+}
+function shade(hex,amt){
+  let c=hex.replace('#','');if(c.length===3)c=c.split('').map(x=>x+x).join('');
+  let r=Math.min(255,Math.max(0,parseInt(c.substr(0,2),16)+amt));
+  let g=Math.min(255,Math.max(0,parseInt(c.substr(2,2),16)+amt));
+  let bl=Math.min(255,Math.max(0,parseInt(c.substr(4,2),16)+amt));
+  return '#'+[r,g,bl].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+
+function render(){
+  const list=BRANDS.filter(b=>{
+    const okR = activeRegion==="all" || b.region===activeRegion;
+    const okQ = !q || (b.name+b.origin+b.tags.join(' ')+b.desc).toLowerCase().includes(q);
+    return okR&&okQ;
+  });
+  document.getElementById('allCount').textContent=BRANDS.length;
+  grid.innerHTML=list.map(b=>{
+    const pal=paletteFor(b);
+    return `<article class="card" tabindex="0" data-id="${b.id}">
+      <div class="bib">№ ${b.bib}</div>
+      <div class="flag">${b.flag}</div>
+      <h3>${b.name}</h3>
+      <div class="origin">${b.origin}</div>
+      <p class="desc">${b.desc}</p>
+      <div class="swatches">${pal.map(c=>`<i style="background:${c}"></i>`).join('')}</div>
+      <div class="meta">
+        <span><span class="tier-dot" style="background:${b.tierColor}"></span>${b.tier}</span>
+        <span>${b.igF.replace('— verify','').replace('verify live','IG ▸')}</span>
+        <span class="arrow">OPEN →</span>
+      </div>
+      ${b.verify?'<div class="verify-tag">verify</div>':''}
+    </article>`;
+  }).join('');
+  document.querySelectorAll('.card').forEach(c=>{
+    c.addEventListener('click',()=>open(c.dataset.id));
+    c.addEventListener('keydown',e=>{if(e.key==='Enter')open(c.dataset.id)});
+  });
+}
+
+function moodHTML(b){
+  const imgs=b.imgs||[];
+  const w=b.tags.slice(0,4);
+  // tile fillers used for any slot without a real photo
+  const fillers=[
+    {bg:b.accent,word:true},
+    {bg:b.tierColor,txt:`${b.region} · ${b.tier}`},
+    {bg:shade(b.accent,-25),txt:w[0]||''},
+    {bg:shade(b.accent,30),txt:w[1]||'',dark:true},
+    {bg:'#0c0c0c',txt:w[2]||''},
+    {bg:'#1b1b1b',txt:w[3]||''}
+  ];
+  let cells=[];
+  for(let i=0;i<6;i++){
+    const cls = i===0?'ph big':'ph';
+    if(imgs[i]){
+      cells.push(`<div class="${cls}" data-n="${b.name}" style="--fb:${b.accent}"><img loading="lazy" src="${imgs[i]}" alt="${b.name}" onerror="this.style.display='none';this.parentNode.classList.add('failed')"></div>`);
+    } else {
+      const f=fillers[i];
+      const tcls=f.word?'tile word':'tile';
+      const col=f.dark?';color:#0c0c0c':'';
+      cells.push(`<div class="${cls}"><div class="${tcls}" style="background:${f.bg}${col}">${f.word?b.name:f.txt}</div></div>`);
+    }
+  }
+  return '<div class="mood">'+cells.join('')+'</div>';
+}
+
+function open(id){
+  const b=BRANDS.find(x=>x.id===id);if(!b)return;
+  const liveLinks = (b.insta||b.site) ? `<div class="links">
+      ${b.insta?`<a class="ig" href="${b.insta}" target="_blank" rel="noopener">View live feed ↗</a>`:''}
+      ${b.site?`<a class="site" href="${b.site}" target="_blank" rel="noopener">Visit site ↗</a>`:''}
+    </div>` : `<div class="moodnote" style="border:1px solid var(--line);margin-top:20px;padding:14px">Send me this brand's Instagram handle and I'll complete the sheet + pull a live moodboard.</div>`;
+
+  sheet.innerHTML=`
+    <div class="sheet-head" style="--bAccent:${b.accent};background:${b.accent}">
+      <div class="bibline">№ ${b.bib} · ${b.region} · ${b.tier}</div>
+      <h2>${b.name}</h2>
+      <p class="tag">${b.desc}</p>
+      <button class="closex" data-close>✕</button>
+    </div>
+    ${moodHTML(b)}
+    <div class="moodnote">${b.imgs&&b.imgs.length?'Live product imagery from the brand · tap "View live feed" for the full moodboard':'Identity moodboard (brand palette + codes) · tap "View live feed" for the real photo grid'}</div>
+    <div class="sheet-body">
+      <div class="specs">
+        <div class="spec"><div class="lab">Origin</div><div class="val">${b.origin}</div></div>
+        <div class="spec"><div class="lab">Founders</div><div class="val">${b.founders||'—'}</div></div>
+        <div class="spec full"><div class="lab">Hero product / best-seller</div><div class="val">${b.hero}</div></div>
+        <div class="spec full"><div class="lab">Price range</div><div class="val">${b.price}</div></div>
+        <div class="spec"><div class="lab">Instagram</div><div class="val">${b.ig}</div></div>
+        <div class="spec"><div class="lab">Followers</div><div class="val">${b.igF}</div></div>
+        <div class="spec full"><div class="lab">Offline store</div><div class="val">${b.store}</div></div>
+      </div>
+      <div class="block">
+        <h4>Quality signal</h4>
+        <div class="quality" style="--bAccent:${b.accent}"><p>${b.quality}</p></div>
+      </div>
+      <div class="block">
+        <h4>Why it matters — what to steal</h4>
+        <p>${b.why}</p>
+      </div>
+      <div class="tagrow">${b.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+      ${liveLinks}
+    </div>`;
+  overlay.classList.add('show');
+  document.body.style.overflow='hidden';
+  sheet.scrollTop=0;
+}
+
+function close(){overlay.classList.remove('show');document.getElementById('pbOverlay').classList.remove('show');document.body.style.overflow=''}
+overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.hasAttribute('data-close'))close()});
+document.getElementById('pbOverlay').addEventListener('click',e=>{if(e.target.id==='pbOverlay'||e.target.hasAttribute('data-close'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+document.getElementById('regionSeg').addEventListener('click',e=>{
+  const btn=e.target.closest('.chip');if(!btn)return;
+  document.querySelectorAll('#regionSeg .chip').forEach(c=>c.classList.remove('on'));
+  btn.classList.add('on');activeRegion=btn.dataset.region;render();
+});
+document.getElementById('search').addEventListener('input',e=>{q=e.target.value.toLowerCase().trim();render()});
+document.getElementById('openPlaybook').addEventListener('click',()=>{
+  document.getElementById('pbOverlay').classList.add('show');document.body.style.overflow='hidden';
+});
+
+render();
+</script>
+</body>
+</html>
